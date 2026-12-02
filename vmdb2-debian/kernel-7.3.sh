@@ -19,7 +19,7 @@ if test "X$HOSTTYPE" != "Xx86_64" ; then
   RPIPATCHES=1
 fi
 
-KVER=7.3.6
+KVER=7.3.7
 KVERR=$KVER
 CDIR=linux-$KVERR
 RVER=7.3.6
@@ -82,10 +82,10 @@ if ! test -d $CDIR ; then
 fi
 #sed -i -e '/install-rtla)/d' $CDIR/debian/rules.real
 # Change Debian source to new version:
-sed -i -e '1 s/7.3.5-/7.3.6-/' $CDIR/debian/changelog
+sed -i -e '1 s/7.3.6-/7.3.7-/' $CDIR/debian/changelog
 sed -i -e '1 s/unstable/UNRELEASED/' $CDIR/debian/changelog
 sed -i -e '1 s/experimental/UNRELEASED/' $CDIR/debian/changelog
-#sed -i -e 's,^bugfix/all/bpf-Free-reuseport-cBPF-prog-after-RCU-grace-period.patch,,g' $CDIR/debian/patches/series
+sed -i -e 's,^bugfix/rpi/0531-mmc-sdhci-brcmstb-silence-noise-when-boot_regs-absen.patch,,g' $CDIR/debian/patches/series
 #sed -i -e 's,0001-net-tcp-dccp-prepare-for-tw_timer-un-pinning.patch,,g' $CDIR/debian/patches-rt/series
 #exit 0
 mkdir -p orig
@@ -106,6 +106,7 @@ if test "$RPIPATCHES" = 1 ; then
     mkdir bugfix/rpi
     cp ../../../rpi-patches-$RVER/*.patch bugfix/rpi/
     rm -f bugfix/rpi/0253-cfg80211-ship-debian-certificates-as-hex-files.patch
+    rm -f bugfix/rpi/0531-mmc-sdhci-brcmstb-silence-noise-when-boot_regs-absen.patch
     if test $ARCH = armhf ; then
       rm -f bugfix/rpi/0268-i2c-designware-Add-SMBUS-quick-command-support.patch
       rm -f bugfix/rpi/0304-i2c-designware-Use-SCL-rise-and-fall-times-in-DT.patch
