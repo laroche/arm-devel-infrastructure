@@ -19,7 +19,7 @@ if test "X$HOSTTYPE" != "Xx86_64" ; then
   RPIPATCHES=1
 fi
 
-KVER=6.1.193
+KVER=6.1.194
 KVERR=$KVER
 CDIR=linux-$KVERR
 RVER=6.1.66
@@ -87,8 +87,8 @@ sed -i -e '/install-rtla)/d' $CDIR/debian/rules.real
 sed -i -e '1 s/6.1.192-/6.1.193-/' $CDIR/debian/changelog
 sed -i -e '1 s/unstable/UNRELEASED/' $CDIR/debian/changelog
 sed -i -e '1 s/experimental/UNRELEASED/' $CDIR/debian/changelog
-sed -i -e 's,^bugfix/arm64/arm64-dts-rockchip-fix-spdif-fe460000-ordering-on-rk.patch,,g' $CDIR/debian/patches/series
-sed -i -e 's,^features/arm64/quartz64/arm64-dts-rockchip-RK356x-Add-I2S2-device-node.patch,,g' $CDIR/debian/patches/series
+#sed -i -e 's,^bugfix/arm64/arm64-dts-rockchip-fix-spdif-fe460000-ordering-on-rk.patch,,g' $CDIR/debian/patches/series
+#sed -i -e 's,^features/arm64/quartz64/arm64-dts-rockchip-RK356x-Add-I2S2-device-node.patch,,g' $CDIR/debian/patches/series
 #sed -i -e 's,0056-debugobjects-locking-Annotate-debug_object_fill_pool.patch,,g' $CDIR/debian/patches-rt/series
 #exit 0
 mkdir -p orig

@@ -19,10 +19,10 @@ if test "X$HOSTTYPE" != "Xx86_64" ; then
   RPIPATCHES=1
 fi
 
-KVER=7.3.7
+KVER=7.3.8
 KVERR=$KVER
 CDIR=linux-$KVERR
-RVER=7.3.6
+RVER=7.3.7
 
 CROSS=0
 ARCH=
@@ -69,7 +69,7 @@ if test "$RPIPATCHES" = 1 -a ! -d rpi-patches-$RVER ; then
   fi
   cd $RDIR || exit 1
   # https://github.com/raspberrypi/linux/commits/rpi-7.3.y/Makefile
-  git format-patch -o ../rpi-patches-$RVER 1a0388846138eda9f6eb4258ff227a223afc2f52
+  git format-patch -o ../rpi-patches-$RVER c75c928bb4af01748aa107d9fb254e7ac79c49a9
   cd ..
   rm -fr $RDIR
 fi
@@ -82,10 +82,10 @@ if ! test -d $CDIR ; then
 fi
 #sed -i -e '/install-rtla)/d' $CDIR/debian/rules.real
 # Change Debian source to new version:
-sed -i -e '1 s/7.3.6-/7.3.7-/' $CDIR/debian/changelog
+sed -i -e '1 s/7.3.7-/7.3.8-/' $CDIR/debian/changelog
 sed -i -e '1 s/unstable/UNRELEASED/' $CDIR/debian/changelog
 sed -i -e '1 s/experimental/UNRELEASED/' $CDIR/debian/changelog
-sed -i -e 's,^bugfix/rpi/0531-mmc-sdhci-brcmstb-silence-noise-when-boot_regs-absen.patch,,g' $CDIR/debian/patches/series
+#sed -i -e 's,^bugfix/rpi/0531-mmc-sdhci-brcmstb-silence-noise-when-boot_regs-absen.patch,,g' $CDIR/debian/patches/series
 #sed -i -e 's,0001-net-tcp-dccp-prepare-for-tw_timer-un-pinning.patch,,g' $CDIR/debian/patches-rt/series
 #exit 0
 mkdir -p orig
@@ -106,14 +106,14 @@ if test "$RPIPATCHES" = 1 ; then
     mkdir bugfix/rpi
     cp ../../../rpi-patches-$RVER/*.patch bugfix/rpi/
     rm -f bugfix/rpi/0253-cfg80211-ship-debian-certificates-as-hex-files.patch
-    rm -f bugfix/rpi/0531-mmc-sdhci-brcmstb-silence-noise-when-boot_regs-absen.patch
+    #rm -f bugfix/rpi/0531-mmc-sdhci-brcmstb-silence-noise-when-boot_regs-absen.patch
     if test $ARCH = armhf ; then
       rm -f bugfix/rpi/0268-i2c-designware-Add-SMBUS-quick-command-support.patch
       rm -f bugfix/rpi/0304-i2c-designware-Use-SCL-rise-and-fall-times-in-DT.patch
       rm -f bugfix/rpi/0305-i2c-designware-Support-non-standard-bus-speeds.patch
       rm -f bugfix/rpi/0330-i2c-designware-Add-support-for-bus-clear-feature.patch
       rm -f bugfix/rpi/0331-i2c-designware-Make-the-SDA-hold-time-half-LCNT.patch
-      rm -f bugfix/rpi/0614-i2c-designware-Fix-SDA-hold-default-being-computed-b.patch
+      rm -f bugfix/rpi/0613-i2c-designware-Fix-SDA-hold-default-being-computed-b.patch
     fi
     ls bugfix/rpi/*.patch >> series
   popd
