@@ -498,6 +498,8 @@ $apt autoremove
 
 # On new systems install a base set of Debian packages:
 if test $FIRSTRUN = 1 ; then
+  echo iptables-persistent iptables-persistent/autosave_v4 boolean false | debconf-set-selections
+  echo iptables-persistent iptables-persistent/autosave_v6 boolean false | debconf-set-selections
   # My own definition of a small Debian system:
   $apt install unattended-upgrades debsums locales locate psmisc strace htop \
     tree man parted lvm2 dosfstools vim sudo net-tools traceroute nmap \
