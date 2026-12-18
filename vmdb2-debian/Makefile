@@ -26,7 +26,6 @@ debian-12-amd64.img: debian-12-amd64.yaml
 
 debian-12-amd64-legacy.img: debian-12-amd64-legacy.yaml
 	$(call vmdb2,12-amd64-legacy)
-	sudo parted -s $@ toggle 1 boot
 
 debian-13-amd64.yaml: debian-12-amd64.yaml
 	sed 's/debootstrap: bookworm/debootstrap: trixie/g' < $^ > $@
@@ -39,7 +38,6 @@ debian-13-amd64-legacy.yaml: debian-12-amd64-legacy.yaml
 
 debian-13-amd64-legacy.img: debian-13-amd64-legacy.yaml
 	$(call vmdb2,13-amd64-legacy)
-	sudo parted -s $@ toggle 1 boot
 
 #debian-testing-amd64.yaml: debian-12-amd64.yaml
 #	sed 's/debootstrap: bookworm/debootstrap: testing/g' < $^ > $@
@@ -54,7 +52,6 @@ debian-testing-amd64-legacy.img: debian-testing-amd64-legacy.yaml
 	# XXX: TODO: due to hardcoded /dev/loop0:
 	#test "X$$(sudo losetup -a)" = "X"
 	$(call vmdb2,testing-amd64-legacy)
-	sudo parted -s $@ toggle 1 boot
 
 debian-12-rpi3-arm64.img: debian-12-rpi3-arm64.yaml
 	$(call vmdb2,12-rpi3-arm64)

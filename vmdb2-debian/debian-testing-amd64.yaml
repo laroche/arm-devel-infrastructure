@@ -6,14 +6,14 @@ steps:
   - mklabel: gpt
     device: "{{ output }}"
 
-  - mkpart: primary
+  - mkpart: '""'
     fs-type: fat32
     device: "{{ output }}"
     start: 1MiB
     end: 128MiB
     tag: boot-efi
 
-  - mkpart: primary
+  - mkpart: '""'
     device: "{{ output }}"
     start: 128MiB
     end: 100%
@@ -289,8 +289,6 @@ steps:
       #adduser --gecos "Max Mustermann" --add_extra_groups --disabled-password max
       #sed -i -e 's/^max:[^:]*:/max::/g' /etc/shadow
       #adduser max sudo
-
-      dd if=/dev/zero of=/ZERO || rm -f /ZERO # zero unused filesystem
 
   - shell: |
       rm "${ROOT?}/etc/resolv.conf"

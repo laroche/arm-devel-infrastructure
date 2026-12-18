@@ -12,6 +12,11 @@ steps:
     end: 100%
     tag: rootfs
 
+  - set_part_flag: "{{ output }}"
+    tag: rootfs
+    flag: boot
+    state: enabled
+
   - kpartx: "{{ output }}"
 
   - mkfs: ext4
@@ -275,11 +280,6 @@ steps:
       #adduser --gecos "Max Mustermann" --add_extra_groups --disabled-password max
       #sed -i -e 's/^max:[^:]*:/max::/g' /etc/shadow
       #adduser max sudo
-
-      dd if=/dev/zero of=/ZERO || rm -f /ZERO # zero unused filesystem
-      sync
-      sleep 5
-      sync
 
   - shell: |
       rm "${ROOT?}/etc/resolv.conf"
