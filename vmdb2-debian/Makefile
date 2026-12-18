@@ -19,6 +19,7 @@ release: \
 define vmdb2
 	sudo env -i http_proxy=$(http_proxy) LC_CTYPE=C.UTF-8 PATH="/usr/sbin:/sbin:$$PATH" vmdb2 --rootfs-tarball debian-$(1).tar.gz --output debian-$(1).img debian-$(1).yaml --log debian-$(1).log
 	sudo chown $(USER):$(USER) debian-$(1).img debian-$(1).log
+	fallocate -d debian-$(1).img
 endef
 
 debian-12-amd64.img: debian-12-amd64.yaml
