@@ -7,7 +7,7 @@ steps:
     device: "{{ output }}"
 
   - mkpart: primary
-    fs-type: 'fat32'
+    fs-type: fat32
     device: "{{ output }}"
     start: 1MiB
     end: 128MiB
@@ -23,16 +23,11 @@ steps:
 
   - mkfs: vfat
     partition: boot-efi
-    label: DEBEFI
 
   - mkfs: ext4
     partition: rootfs
 
   - mount: rootfs
-
-    #  - mount: boot-efi
-    #mount-on: rootfs
-    #dirname: '/boot/efi'
 
   - unpack-rootfs: rootfs
 
@@ -46,6 +41,12 @@ steps:
     - non-free-firmware
     - non-free
     unless: rootfs_unpacked
+
+#  - mount: boot-efi
+#    mount-on: rootfs
+#    dirname: '/boot/efi'
+
+  - fstab: rootfs
 
   - chroot: rootfs
     shell: |
@@ -134,7 +135,6 @@ steps:
 
       install -m 700 -o root -g root setup.sh "${ROOT?}/root/setup.sh"
 
-      echo "LABEL=DEBEFI /boot/efi vfat rw 0 2" >> "${ROOT?}/etc/fstab"
       # The following config line is still commented out:
       echo "#LABEL=DEBSWAP swap swap defaults 0 0" >> "${ROOT?}/etc/fstab"
 

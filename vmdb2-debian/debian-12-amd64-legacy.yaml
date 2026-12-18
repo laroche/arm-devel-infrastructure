@@ -32,6 +32,8 @@ steps:
     - non-free
     unless: rootfs_unpacked
 
+  - fstab: rootfs
+
   - apt: install
     packages:
     - unattended-upgrades

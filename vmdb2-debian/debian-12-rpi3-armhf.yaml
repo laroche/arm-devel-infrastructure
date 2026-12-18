@@ -7,7 +7,7 @@ steps:
     device: "{{ output }}"
 
   - mkpart: primary
-    fs-type: 'fat32'
+    fs-type: fat32
     device: "{{ output }}"
     start: 0%
     end: 128MiB
@@ -23,11 +23,10 @@ steps:
 
   - mkfs: vfat
     partition: firmware-fs
-    label: DEBFIRM
 
   - mkfs: ext4
     partition: rootfs
-    label: DEBROOT
+    #label: DEBROOT
 
   - mount: rootfs
 
@@ -47,6 +46,8 @@ steps:
     - non-free-firmware
     - non-free
     unless: rootfs_unpacked
+
+  - fstab: rootfs
 
   - chroot: rootfs
     shell: |
@@ -131,10 +132,10 @@ steps:
 
       install -m 700 -o root -g root setup.sh "${ROOT?}/root/setup.sh"
 
-      echo "LABEL=DEBROOT / ext4 rw 0 1" > "${ROOT?}/etc/fstab"
-      echo "LABEL=DEBFIRM /boot/firmware vfat rw 0 2" >> "${ROOT?}/etc/fstab"
-      echo "proc /proc proc defaults 0 0" >> "${ROOT?}/etc/fstab"
-      echo "LABEL=DEBSWAP swap swap defaults 0 0" >> "${ROOT?}/etc/fstab"
+      #echo "LABEL=DEBROOT / ext4 rw 0 1" > "${ROOT?}/etc/fstab"
+      #echo "LABEL=DEBFIRM /boot/firmware vfat rw 0 2" >> "${ROOT?}/etc/fstab"
+      #echo "proc /proc proc defaults 0 0" >> "${ROOT?}/etc/fstab"
+      #echo "LABEL=DEBSWAP swap swap defaults 0 0" >> "${ROOT?}/etc/fstab"
 
       # This is only used for non-GUI server installs, for GUI this is again
       # removed in setup.sh:
@@ -201,8 +202,8 @@ steps:
 
       rm -f ${ROOT?}/boot/firmware/kernel*.img
 
-      test -f ${ROOT?}/etc/initramfs-tools/initramfs.conf && \
-        sed -i -e 's/^COMPRESS=.*/COMPRESS=lz4/g' ${ROOT?}/etc/initramfs-tools/initramfs.conf
+      #test -f ${ROOT?}/etc/initramfs-tools/initramfs.conf && \
+      #  sed -i -e 's/^COMPRESS=.*/COMPRESS=lz4/g' ${ROOT?}/etc/initramfs-tools/initramfs.conf
 
       echo "alias ..='cd ..'"      > "${ROOT?}/root/.bash_aliases"
       echo "alias ...='cd ../..'" >> "${ROOT?}/root/.bash_aliases"
@@ -261,10 +262,10 @@ steps:
       apt-get clean
       rm -rf /var/lib/apt/lists
 
-      test -f /boot/firmware/cmdline.txt && \
-        sed -i -e 's/.dev.mmcblk0p2/LABEL=DEBROOT/g' /boot/firmware/cmdline.txt
-      test -f /etc/default/raspi-firmware && \
-        sed -i -e 's,^#ROOTPART=/dev/mmcblk0p2$,ROOTPART="LABEL=DEBROOT",g' /etc/default/raspi-firmware
+      #test -f /boot/firmware/cmdline.txt && \
+      #  sed -i -e 's/.dev.mmcblk0p2/LABEL=DEBROOT/g' /boot/firmware/cmdline.txt
+      #test -f /etc/default/raspi-firmware && \
+      #  sed -i -e 's,^#ROOTPART=/dev/mmcblk0p2$,ROOTPART="LABEL=DEBROOT",g' /etc/default/raspi-firmware
 
       # https://unix.stackexchange.com/questions/318824/vim-cutpaste-not-working-in-stretch-debian-9
       # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=864074
