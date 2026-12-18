@@ -2,6 +2,8 @@ debian-*.img
 debian-*.log
 debian-*.tar.gz
 debian-*.zip
+debian-13-amd64-legacy.yaml
+debian-13-amd64.yaml
 debian-testing-rpi3-arm64.yaml
 debian-testing-rpi3-armhf.yaml
 debian-unstable-*.yaml
