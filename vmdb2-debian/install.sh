@@ -48,12 +48,13 @@ if ! test -f "$DISK" ; then
   # If a locally modified setup.sh and a new kernel exist, copy those into the new image:
   if test -f setup.sh ; then
     #virt-ls -l -a "$DISK" /
-    if test $EFI = 0 ; then
-      virt-copy-in -a "$DISK" setup.sh /root/
-    else
-      virt-copy-in -a "$DISK" -m /dev/sda2:/ setup.sh /root/
-      #virt-copy-in -m /dev/sda2:/ -a "$DISK" setup.sh /root/
-    fi
+    virt-copy-in -a "$DISK" setup.sh /root/
+    #if test $EFI = 0 ; then
+    #  virt-copy-in -a "$DISK" setup.sh /root/
+    #else
+    #  virt-copy-in -a "$DISK" -m /dev/sda2:/ setup.sh /root/
+    #  #virt-copy-in -m /dev/sda2:/ -a "$DISK" setup.sh /root/
+    #fi
   fi
   # If you later on want to use virt-copy and the command does not recognize the
   # correct root partition, you might have to add this param: -m /dev/sda1
