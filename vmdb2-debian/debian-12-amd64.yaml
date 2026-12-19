@@ -48,6 +48,13 @@ steps:
 
   - fstab: rootfs
 
+  - shell: |
+      LOOP=$(losetup -j "{{ output }}" | cut -d: -f1 | head -n1)
+      MAPPER="/dev/mapper/$(basename "${LOOP}")p1"
+      EFI_UUID=$(blkid -s UUID -o value "${MAPPER}")
+      echo "UUID=${EFI_UUID} /boot/efi vfat defaults 0 1" >> "${ROOT?}/etc/fstab"
+    root-fs: rootfs
+
   - apt: install
     packages:
     - unattended-upgrades
