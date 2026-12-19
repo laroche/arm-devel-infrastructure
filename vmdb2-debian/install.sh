@@ -4,7 +4,7 @@
 #
 
 # release date to use:
-RDATE="20261114"
+RDATE="20261219"
 # Select either "12", "13" or "testing":
 TYPE="13"
 # Should we package the image up?
