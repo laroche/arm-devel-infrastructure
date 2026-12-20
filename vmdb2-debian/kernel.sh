@@ -19,7 +19,7 @@ if test "X$HOSTTYPE" != "Xx86_64" ; then
   RPIPATCHES=1
 fi
 
-KVER=6.1.195
+KVER=6.1.196
 KVERR=$KVER
 CDIR=linux-$KVERR
 RVER=6.1.66
@@ -84,7 +84,7 @@ fi
 sed -i -e '/cplus_demangle/d' $CDIR/debian/rules.d/tools/perf/Makefile
 sed -i -e '/install-rtla)/d' $CDIR/debian/rules.real
 # Change Debian source to new version:
-sed -i -e '1 s/6.1.194-/6.1.195-/' $CDIR/debian/changelog
+sed -i -e '1 s/6.1.195-/6.1.196-/' $CDIR/debian/changelog
 sed -i -e '1 s/unstable/UNRELEASED/' $CDIR/debian/changelog
 sed -i -e '1 s/experimental/UNRELEASED/' $CDIR/debian/changelog
 #sed -i -e 's,^bugfix/arm64/arm64-dts-rockchip-fix-spdif-fe460000-ordering-on-rk.patch,,g' $CDIR/debian/patches/series

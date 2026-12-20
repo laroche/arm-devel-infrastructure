@@ -19,7 +19,7 @@ if test "X$HOSTTYPE" != "Xx86_64" ; then
   RPIPATCHES=1
 fi
 
-KVER=6.12.122
+KVER=6.12.123
 KVERR=$KVER
 CDIR=linux-$KVERR
 RVER=6.12.27
@@ -81,13 +81,10 @@ if ! test -d $CDIR ; then
 fi
 sed -i -e '/install-rtla)/d' $CDIR/debian/rules.real
 # Change Debian source to new version:
-sed -i -e '1 s/6.12.121-/6.12.122-/' $CDIR/debian/changelog
+sed -i -e '1 s/6.12.122-/6.12.123-/' $CDIR/debian/changelog
 sed -i -e '1 s/unstable/UNRELEASED/' $CDIR/debian/changelog
 sed -i -e '1 s/experimental/UNRELEASED/' $CDIR/debian/changelog
-sed -i -e 's,^bugfix/all/fs-Introduce-FOP_ASYNC_LOCK.patch,,g' $CDIR/debian/patches/series
-sed -i -e 's,^bugfix/all/gfs2-ocfs2-set-FOP_ASYNC_LOCK.patch,,g' $CDIR/debian/patches/series
-sed -i -e 's,^bugfix/all/NLM-NFSD-Fix-lock-notifications-for-async-capable-fi.patch,,g' $CDIR/debian/patches/series
-sed -i -e 's,^bugfix/all/nfsd-fix-FL_SLEEP-being-set-unconditionally-for-all-.patch,,g' $CDIR/debian/patches/series
+#sed -i -e 's,^bugfix/all/fs-Introduce-FOP_ASYNC_LOCK.patch,,g' $CDIR/debian/patches/series
 #sed -i -e 's,0020-sched-x86-Enable-Lazy-preemption.patch,,g' $CDIR/debian/patches-rt/series
 #exit 0
 mkdir -p orig

@@ -19,7 +19,7 @@ if test "X$HOSTTYPE" != "Xx86_64" ; then
   RPIPATCHES=1
 fi
 
-KVER=7.3.9
+KVER=7.3.10
 KVERR=$KVER
 CDIR=linux-$KVERR
 RVER=7.3.9
@@ -82,7 +82,7 @@ if ! test -d $CDIR ; then
 fi
 #sed -i -e '/install-rtla)/d' $CDIR/debian/rules.real
 # Change Debian source to new version:
-sed -i -e '1 s/7.3.8-/7.3.9-/' $CDIR/debian/changelog
+sed -i -e '1 s/7.3.10-/7.3.10-/' $CDIR/debian/changelog
 sed -i -e '1 s/unstable/UNRELEASED/' $CDIR/debian/changelog
 sed -i -e '1 s/experimental/UNRELEASED/' $CDIR/debian/changelog
 #sed -i -e 's,^bugfix/rpi/0531-mmc-sdhci-brcmstb-silence-noise-when-boot_regs-absen.patch,,g' $CDIR/debian/patches/series
@@ -106,6 +106,11 @@ if test "$RPIPATCHES" = 1 ; then
     mkdir bugfix/rpi
     cp ../../../rpi-patches-$RVER/*.patch bugfix/rpi/
     rm -f bugfix/rpi/0253-cfg80211-ship-debian-certificates-as-hex-files.patch
+    rm -f bugfix/rpi/0313-drivers-mmc-preallocate-a-block-for-SD-extension-reg.patch
+    rm -f bugfix/rpi/0317-drivers-mmc-export-SD-extension-register-read-write-.patch
+    rm -f bugfix/rpi/0318-drivers-mmc-be-more-cautious-when-manipulating-Comma.patch
+    rm -f bugfix/rpi/0530-gpiolib-skip-hogs-that-don-t-apply-to-multi-bank-gpi.patch
+    rm -f bugfix/rpi/0538-Partially-revert-ata-ahci-force-32-bit-DMA-for-JMicr.patch
     #rm -f bugfix/rpi/0531-mmc-sdhci-brcmstb-silence-noise-when-boot_regs-absen.patch
     if test $ARCH = armhf ; then
       rm -f bugfix/rpi/0268-i2c-designware-Add-SMBUS-quick-command-support.patch
