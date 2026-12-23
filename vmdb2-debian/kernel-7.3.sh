@@ -22,7 +22,7 @@ fi
 KVER=7.3.10
 KVERR=$KVER
 CDIR=linux-$KVERR
-RVER=7.3.9
+RVER=7.3.10
 
 CROSS=0
 ARCH=
@@ -69,7 +69,7 @@ if test "$RPIPATCHES" = 1 -a ! -d rpi-patches-$RVER ; then
   fi
   cd $RDIR || exit 1
   # https://github.com/raspberrypi/linux/commits/rpi-7.3.y/Makefile
-  git format-patch -o ../rpi-patches-$RVER d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5
+  git format-patch -o ../rpi-patches-$RVER ea5adf2e9e933a41805de530979d773340ee0cc0
   cd ..
   rm -fr $RDIR
 fi
@@ -106,19 +106,14 @@ if test "$RPIPATCHES" = 1 ; then
     mkdir bugfix/rpi
     cp ../../../rpi-patches-$RVER/*.patch bugfix/rpi/
     rm -f bugfix/rpi/0253-cfg80211-ship-debian-certificates-as-hex-files.patch
-    rm -f bugfix/rpi/0313-drivers-mmc-preallocate-a-block-for-SD-extension-reg.patch
-    rm -f bugfix/rpi/0317-drivers-mmc-export-SD-extension-register-read-write-.patch
-    rm -f bugfix/rpi/0318-drivers-mmc-be-more-cautious-when-manipulating-Comma.patch
-    rm -f bugfix/rpi/0530-gpiolib-skip-hogs-that-don-t-apply-to-multi-bank-gpi.patch
-    rm -f bugfix/rpi/0538-Partially-revert-ata-ahci-force-32-bit-DMA-for-JMicr.patch
-    #rm -f bugfix/rpi/0531-mmc-sdhci-brcmstb-silence-noise-when-boot_regs-absen.patch
     if test $ARCH = armhf ; then
       rm -f bugfix/rpi/0268-i2c-designware-Add-SMBUS-quick-command-support.patch
       rm -f bugfix/rpi/0304-i2c-designware-Use-SCL-rise-and-fall-times-in-DT.patch
       rm -f bugfix/rpi/0305-i2c-designware-Support-non-standard-bus-speeds.patch
       rm -f bugfix/rpi/0330-i2c-designware-Add-support-for-bus-clear-feature.patch
       rm -f bugfix/rpi/0331-i2c-designware-Make-the-SDA-hold-time-half-LCNT.patch
-      rm -f bugfix/rpi/0613-i2c-designware-Fix-SDA-hold-default-being-computed-b.patch
+      rm -f bugfix/rpi/0612-i2c-designware-Fix-SDA-hold-default-being-computed-b.patch
+      rm -f bugfix/rpi/0771-i2c-designware-Don-t-disable-clocks-twice-over-syste.patch
     fi
     ls bugfix/rpi/*.patch >> series
   popd
