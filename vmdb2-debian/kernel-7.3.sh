@@ -19,7 +19,7 @@ if test "X$HOSTTYPE" != "Xx86_64" ; then
   RPIPATCHES=1
 fi
 
-KVER=7.3.10
+KVER=7.3.11
 KVERR=$KVER
 CDIR=linux-$KVERR
 RVER=7.3.10
@@ -106,6 +106,7 @@ if test "$RPIPATCHES" = 1 ; then
     mkdir bugfix/rpi
     cp ../../../rpi-patches-$RVER/*.patch bugfix/rpi/
     rm -f bugfix/rpi/0253-cfg80211-ship-debian-certificates-as-hex-files.patch
+    rm -f bugfix/rpi/0353-gpiolib-Override-gpiochip-numbers-with-DT-aliases.patch
     if test $ARCH = armhf ; then
       rm -f bugfix/rpi/0268-i2c-designware-Add-SMBUS-quick-command-support.patch
       rm -f bugfix/rpi/0304-i2c-designware-Use-SCL-rise-and-fall-times-in-DT.patch
