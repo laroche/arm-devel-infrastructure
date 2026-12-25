@@ -322,6 +322,12 @@ fi
 # - edit /etc/fstab
 # - swapon -a
 
+# possible fstab ext4 mount options: rw,errors=remount-ro
+# errors=panic for HA-cluster
+# discard,x-systemd.growfs for cloud config
+# number of inodes can be important
+# XXX: Should tune2fs be used to set filesystem options instead of fstab?
+
 # Bash configuration (aliases and .bashrc):
 if ! test -f /root/.bash_aliases ; then
     cat > /root/.bash_aliases <<-EOM
