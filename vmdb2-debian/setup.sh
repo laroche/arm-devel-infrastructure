@@ -83,8 +83,23 @@ HTTP_PROXY=""
 umask 022
 
 
+# Desktop autostart some applications
+config_autostart() {
+  mkdir -p ~/.config/autostart
+  if test -f /usr/share/applications/google-chrome.desktop ; then
+    cp /usr/share/applications/google-chrome.desktop ~/.config/autostart/
+    #sed -i 's|^Exec=/usr/bin/google-chrome-stable|Exec=/usr/bin/google-chrome-stable --start-fullscreen|' ~/.config/autostart/google-chrome.desktop
+  fi
+  cp /usr/share/applications/org.gnome.Terminal.desktop ~/.config/autostart/org.gnome.Terminal1.desktop
+  sed -i 's|^Exec=gnome-terminal|Exec=gnome-terminal --full-screen|' ~/.config/autostart/org.gnome.Terminal1.desktop
+  cp /usr/share/applications/org.gnome.Terminal.desktop ~/.config/autostart/org.gnome.Terminal2.desktop
+  sed -i 's|^Exec=gnome-terminal|Exec=gnome-terminal --full-screen|' ~/.config/autostart/org.gnome.Terminal2.desktop
+}
+
 # Non-root adjustments that can be done after running setup.sh as root:
 if test "X$UID" != "X0" ; then
+  #config_autostart
+
   # https://superuser.com/questions/394376/how-to-prevent-gnome-shells-alttab-from-grouping-windows-from-similar-apps
   gsettings set org.gnome.desktop.wm.keybindings switch-applications "[]"
   gsettings set org.gnome.desktop.wm.keybindings switch-applications-backward "[]"
