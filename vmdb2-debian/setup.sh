@@ -1467,6 +1467,8 @@ if test "X$DEMOSETUP" = X1 ; then
 fi
 
 #config_swapfile
+#disable_apparmor
+#disable_selinux
 
 #firewall_stop
 
@@ -1478,6 +1480,10 @@ fi
 # - Port 22 is sshd.
 # - Port 3128 should be added for a squid proxy.
 #config_firewall "443 80 22" "443 80 22"
+
+# Allow automounting USB disks with ext4:
+#sed -i -e 's/"0"$/"1"/g' /usr/lib/udev/rules.d/64-ext4.rules
+#systemctl restart udisks2
 
 #config_incus
 #config_lxc
@@ -1492,6 +1498,10 @@ fi
 #config_git_default
 
 #config_squid
+
+# Just for reference:
+#fwupdmgr get-updates
+#fwupdmgr update
 
 $apt clean
 $apt update
